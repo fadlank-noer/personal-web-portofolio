@@ -1,18 +1,29 @@
 /**
- * Schema for src/data/projects.json — the standalone data source for the
- * Projects page (src/pages/projects.astro).
- * cv/fadlan.json is intentionally NOT the source for the Projects page.
+ * Schemas for the Projects pages.
+ * - src/data/projects.json      → ProjectListItem[] (list page, src/pages/projects.astro)
+ * - src/data/projects/<id>.json → ProjectDetail      (desc page, src/pages/projects/[id].astro)
+ * Asset constraints: .brain-node/rules/data-constraints.md
  */
-export interface ProjectEntry {
+export interface ProjectListItem {
   id: string;
   title: string;
-  desc: string;
+  oneLineDesc: string;
+  /** 1:1 app icon path (constraints: .brain-node/rules/data-constraints.md). */
+  appIcon: string;
+}
+
+export interface ProjectLink {
+  label: string;
   url: string;
-  image: string;
-  color: string;
-  thumb: string;
-  count: number;
-  category: string;
-  /** Per-project ambient glow color used in the projects page hover effect (rgba/hex). */
-  glowColor: string;
+}
+
+export interface ProjectDetail {
+  name: string;
+  oneLineDesc: string;
+  /** Dynamic buttons — grow sideways as links are added. */
+  links: ProjectLink[];
+  screenshots: string[];
+  /** Markdown string rendered with `marked` at build time. */
+  descriptionMarkdown: string;
+  tags: string[];
 }

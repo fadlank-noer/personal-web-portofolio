@@ -1,18 +1,18 @@
 ---
 import "../styles/global.css";
 import FolderIcon from '../../public/assets/svgs/folder.svg';
-import LogoV2 from '../../public/assets/logo-v2.svg';
 
 import Sidebar from '../features/sidebar/components/Sidebar.astro';
 import LinkConfirmationModal from '../components/ui/chat/LinkConfirmationModal.astro';
 import Head from '../layouts/Head.astro';
 import PageTopBar from '../components/ui/PageTopBar.astro';
 import projectsData from '../data/projects.json';
-import type { ProjectEntry } from '../lib/types/projects';
+import type { ProjectListItem } from '../lib/types/projects';
 
-export type { ProjectEntry };
+const projects = projectsData as ProjectListItem[];
 
-const projects = projectsData as ProjectEntry[];
+// First index of the last grid row (3 columns on md+) — rows in it get no bottom divider.
+const lastRowStart = Math.floor((projects.length - 1) / 3) * 3;
 ---
 
 <html lang="en">
@@ -32,88 +32,42 @@ const projects = projectsData as ProjectEntry[];
           <span slot="badge" class="ml-1 rounded-full bg-[#1a1a1a] border border-white/[0.06] px-2 py-0.5 text-[11px] font-[500] text-zinc-400">{projects.length} projects</span>
         </PageTopBar>
 
-        <div class="mx-auto w-full max-w-[1280px] px-3 py-4 md:px-6 md:py-8">
+        <div id="push-stage" class="font-sf-pro w-full max-w-[1280px] px-3 py-4 md:px-6 md:py-8">
 
-          <!-- Folder grid -->
-          <div class="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+          <!-- App Store-style list (strict to plan structure project-list.html) -->
+          <h1 class="mb-6 text-[22px] font-bold tracking-tight text-white md:text-[26px]">
+            New Knowing Me? See my project below.
+          </h1>
+          <div class="app-container grid grid-cols-1 md:grid-cols-3 md:gap-x-10">
             {projects.map((p, index) => (
-              <div class="group relative" style={`--gc: ${p.glowColor};`}>
-                <!-- Ambient glow: outside card stacking context -->
-                <span
-                  aria-hidden="true"
-                  class="pointer-events-none absolute -inset-[35%] z-0 rounded-full opacity-0 blur-[72px] transition-opacity duration-300 group-hover:opacity-100"
-                  style="background: radial-gradient(circle, var(--gc), transparent 70%);"
-                />
+              <div class="looped-row flex flex-col" style={`animation-delay: ${index * 60}ms;`}>
                 <a
-                  href={p.url ?? '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={`animation-delay: ${index * 80}ms;`}
-                  class="relative z-10 glass-card flex flex-col overflow-hidden rounded-[18px] border border-white/[0.08] bg-white/[0.04] backdrop-blur-xl hover:bg-white/[0.07] hover:border-white/[0.15] hover:shadow-[0_0_32px_-8px_var(--gc)] hover:scale-[1.02] transition-all duration-200 cursor-pointer"
-                  data-link-trigger
-                  data-link-url={p.url ?? '#'}
-                  data-link-label={p.title}
+                  href={`/projects/${p.id}`}
+                  class="app-row group flex flex-1 items-start gap-4 px-3 py-5"
+                  data-see-link
                 >
-                <!-- top color accent thin -->
-                <div class={`h-[3px] w-full ${p.color} opacity-90 group-hover:opacity-100 transition-opacity`} />
-                <div class="flex flex-col p-4 gap-4">
-                  <!-- badge row -->
-                  <div class="flex items-center justify-between">
-                    <span class={`inline-flex h-[26px] items-center gap-1.5 rounded-full ${p.color} bg-opacity-20 border border-current px-3 text-[11px] font-[600] text-white`}>
-                      <span class="opacity-90">{p.title}</span>
-                    </span>
-                    <span class="inline-flex h-[22px] flex-shrink-0 items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-2 text-[10px] font-[500] text-zinc-400">{p.category}</span>
+                  <img
+                    src={p.appIcon}
+                    alt={`${p.title} icon`}
+                    width="64"
+                    height="64"
+                    class="app-icon h-[56px] w-[56px] flex-shrink-0 rounded-[14px] shadow-[0_4px_16px_-4px_rgba(0,0,0,0.6)] md:h-[64px] md:w-[64px]"
+                    loading="lazy"
+                  />
+                  <div class="app-simple-desc flex min-w-0 flex-col">
+                    <h2 class="app-name text-[15px] font-semibold text-white md:text-[17px]">{p.title}</h2>
+                    <p class="one-line-desc mt-0.5 text-[13px] leading-[1.45] text-zinc-400">{p.oneLineDesc}</p>
+                    <div class="see-wrap mt-3">
+                      <span class="see-btn inline-flex h-[30px] items-center rounded-full bg-[#0a84ff] px-5 text-[13px] font-semibold text-white transition-colors group-hover:bg-[#3091ff]">
+                        See
+                      </span>
+                    </div>
                   </div>
-
-                  <!-- description -->
-                  <p class="text-[13px] leading-[1.55] text-zinc-400 group-hover:text-zinc-300 transition-colors line-clamp-3">{p.desc}</p>
-
-                  <!-- image preview -->
-                  <div class="relative w-full aspect-square overflow-hidden rounded-xl shadow-[0_4px_24px_-4px_rgba(0,0,0,0.6)]">
-                    {p.image ? (
-                      <>
-                        <img
-                          src={p.image}
-                          alt={p.title}
-                          class="h-full w-full object-cover"
-                          loading="lazy"
-                          onerror={`this.style.display='none';this.nextElementSibling.style.display='flex'`}
-                        />
-                        <div class="hidden h-full w-full items-center justify-center bg-gradient-to-br from-[#1a1a1a] to-[#0f0f0f]" style="display: flex;">
-                          <span class="text-[13px] font-[600] text-zinc-500">{p.title}</span>
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                      </>
-                    ) : (
-                      <>
-                        <div class="absolute left-[6%] right-[14%] top-[8%] bottom-[16%] rotate-[-1.5deg] rounded-[10px] bg-[#1a1a1a] border border-white/[0.05] opacity-90 group-hover:rotate-[-2deg] group-hover:translate-y-[-1px] transition-all" />
-                        <div class="absolute left-[10%] right-[8%] top-[18%] bottom-[8%] rotate-[1.2deg] rounded-[10px] bg-[#0a0a0a] border border-white/[0.08] group-hover:rotate-[1.8deg] group-hover:translate-y-[-1px] transition-all" />
-                        <div class="absolute inset-x-[2%] bottom-0 top-[28%] flex items-center justify-center overflow-hidden rounded-[12px] bg-gradient-to-br from-[#1a1a1a] to-[#0f0f0f] border border-white/[0.08] group-hover:from-[#222] group-hover:to-[#1a1a1a] transition-colors">
-                          <FolderIcon class="h-[48px] w-[48px] text-white/[0.06] group-hover:text-white/[0.09] transition-colors [&_path]:!stroke-current" />
-                          <span class="absolute text-[11px] font-[500] tracking-wide text-zinc-500/60 group-hover:text-zinc-500/70">{p.thumb} • {p.count}</span>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                <!-- footer -->
-                <div class="flex items-center justify-between border-t border-white/[0.05] bg-white/[0.03] px-4 py-3 mt-auto">
-                  <span class="text-[11px] font-[500] text-zinc-700 group-hover:text-zinc-500 transition-colors">/</span>
-                  <span class="flex items-center gap-1.5 text-[12px] font-[500] text-violet-400 group-hover:text-violet-300 transition-colors">
-                    View project
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-[12px] w-[12px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </span>
-                </div>
                 </a>
+                {index < projects.length - 1 && <div class="horizontal-line h-px w-full bg-white/[0.08] md:hidden" />}
+                {index < lastRowStart && <div class="horizontal-line hidden h-px w-full bg-white/[0.08] md:block" />}
               </div>
             ))}
-          </div>
-
-          <!-- footnote -->
-          <div class="mt-8 flex items-center gap-2 rounded-[12px] border border-white/[0.06] bg-white/[0.02] px-3 py-2.5 md:hidden">
-            <LogoV2 class="h-4 w-4 [&_path]:!fill-violet-500 opacity-80" />
-            <span class="text-[12px] text-zinc-500">Pinned from sidebar — tap folder to open.</span>
           </div>
         </div>
       </main>
@@ -164,6 +118,21 @@ const projects = projectsData as ProjectEntry[];
       overlay.classList.add('hidden');
     }
   });
+
+  // "See" → push-out animation, then navigate (manual push, no ClientRouter).
+  document.querySelectorAll<HTMLAnchorElement>('a[data-see-link]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const stage = document.getElementById('push-stage');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!stage || reduced) {
+        window.location.assign(a.href);
+        return;
+      }
+      stage.classList.add('push-out-left');
+      setTimeout(() => window.location.assign(a.href), 210);
+    });
+  });
 </script>
 
 <style>
@@ -171,9 +140,15 @@ const projects = projectsData as ProjectEntry[];
     from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  .glass-card {
-    animation: fadeSlideUp 300ms ease-out both;
+  .looped-row { animation: fadeSlideUp 300ms ease-out both; }
+  .app-row { border-radius: 14px; transition: background-color 150ms ease; }
+  .app-row:hover { background-color: rgba(255, 255, 255, 0.03); }
+  /* Push transition (iOS-style drill-down): old page pushed LEFT, new page
+     slides in from right — NOT an overlay (plan decision #7). */
+  @keyframes pushOutLeft {
+    to { transform: translateX(-28%); opacity: 0.55; }
   }
+  #push-stage.push-out-left { animation: pushOutLeft 230ms ease-in both; }
   /* Micro-dot matrix background (Vercel/Linear canvas feel) — FD6 fallback path */
   .dot-grid {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='1' cy='1' r='1' fill='rgba(255,255,255,0.035)'/%3E%3C/svg%3E");
@@ -203,7 +178,8 @@ const projects = projectsData as ProjectEntry[];
   }
   /* Reduced motion: disable animations */
   @media (prefers-reduced-motion: reduce) {
-    .glass-card { animation: none; }
+    .looped-row { animation: none; }
+    #push-stage.push-out-left { animation: none; }
     #link-confirm-modal { transition: none; }
   }
 </style>

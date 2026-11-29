@@ -1,0 +1,12 @@
+{
+  "name": "@mochicimmi",
+  "oneLineDesc": "Aesthetic lifestyle & study content for young creatives",
+  "links": [
+    { "label": "TikTok", "url": "https://www.tiktok.com/@mochicimmi" }
+  ],
+  "screenshots": [
+    "/assets/projects/mochicimmi-preview.png"
+  ],
+  "descriptionMarkdown": "### Aesthetic lifestyle\nPhotography, study setups, and wellness routines tailored for young creatives.\n\n### Content\nAesthetic photography and daily-routine shorts.",
+  "tags": ["Social Media", "TikTok", "Photography", "Lifestyle"]
+}

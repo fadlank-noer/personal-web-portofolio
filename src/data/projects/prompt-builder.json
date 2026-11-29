@@ -1,0 +1,13 @@
+{
+  "name": "Prompt Builder",
+  "oneLineDesc": "Craft structured prompts for image & video AI models",
+  "links": [
+    { "label": "Website", "url": "https://prompt-builder.fadlank.web.id/" },
+    { "label": "GitHub", "url": "https://github.com/fadlank-noer" }
+  ],
+  "screenshots": [
+    "/assets/projects/prompt-builder-preview.png"
+  ],
+  "descriptionMarkdown": "### Structured prompt builder\nCraft high-quality prompts for GPT Image 2 and Seedance 2.0 with structured forms, live preview, and one-click copy.\n\n### Workflow\nNo more guesswork — templates, live preview, and one-click copy speed up your prompt workflow.",
+  "tags": ["Website", "Astro", "TypeScript", "AI Tools"]
+}

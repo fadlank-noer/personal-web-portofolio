@@ -1,0 +1,151 @@
+---
+import '../../styles/global.css';
+import { marked } from 'marked';
+import { getProjectDetails } from '../../lib/projects-data';
+import Sidebar from '../../features/sidebar/components/Sidebar.astro';
+import LinkConfirmationModal from '../../components/ui/chat/LinkConfirmationModal.astro';
+import Head from '../../layouts/Head.astro';
+import PageTopBar from '../../components/ui/PageTopBar.astro';
+import FolderIcon from '../../../public/assets/svgs/folder.svg';
+
+export function getStaticPaths() {
+  return [...getProjectDetails().keys()].map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+const detail = getProjectDetails().get(id!)!;
+const descHtml = marked.parse(detail.descriptionMarkdown) as string;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <Head />
+  </head>
+  <body class="bg-black text-white antialiased overflow-hidden">
+    <div class="flex h-[100dvh] w-full overflow-hidden bg-black">
+      <Sidebar />
+
+      <main class="dot-grid flex flex-1 flex-col min-w-0 bg-black overflow-y-auto chat-scrollbar">
+        <!-- Top bar -->
+        <PageTopBar title={detail.name}>
+          <FolderIcon slot="icon" class="h-[22px] w-[22px] text-violet-300 [&_path]:!stroke-current" />
+        </PageTopBar>
+
+        <div class="push-in font-sf-pro w-full max-w-[1280px] px-3 py-4 md:px-6 md:py-8">
+
+          <!-- Back to projects (user correction 2026-11-29) -->
+          <a
+            href="/projects"
+            class="back-link inline-flex items-center gap-1 text-[13px] font-medium text-[#0a84ff] transition-colors hover:text-[#3091ff]"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-[14px] w-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            Back to List
+          </a>
+
+          <!-- App simple desc (strict to plan structure project-desc.html) -->
+          <div class="app-simple-desc mt-3 flex flex-col">
+            <h1 class="app-name text-[22px] font-bold tracking-tight text-white md:text-[28px]">{detail.name}</h1>
+            <p class="one-line-desc mt-1 text-[14px] text-zinc-400">{detail.oneLineDesc}</p>
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              {detail.links.map((link) => (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="dynamic-btn inline-flex h-[32px] items-center rounded-full bg-[#0a84ff] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#3091ff]"
+                  data-link-trigger
+                  data-link-url={link.url}
+                  data-link-label={link.label}
+                >{link.label}</a>
+              ))}
+            </div>
+          </div>
+
+          <div class="horizontal-line mt-6 h-px w-full bg-white/[0.08]" />
+
+          <!-- Screenshots — horizontal scroll (constraints: .brain-node/rules/data-constraints.md) -->
+          <div class="screenshot-div horizontal-scroll mt-6 flex gap-4 overflow-x-auto pb-2 chat-scrollbar snap-x">
+            {detail.screenshots.map((src) => (
+              <img
+                src={src}
+                alt={`${detail.name} screenshot`}
+                class="h-[240px] w-auto flex-shrink-0 snap-start rounded-[14px] border border-white/[0.08] object-cover shadow-[0_8px_32px_-8px_rgba(0,0,0,0.8)] md:h-[380px]"
+                loading="lazy"
+              />
+            ))}
+          </div>
+
+          <!-- Description (dominant ~80%, left) + tags (right column, user correction 2026-11-29) -->
+          <div class="desc-and-tags-sections mt-8 flex flex-col gap-8 md:flex-row md:gap-6">
+            <div
+              class="description-markdown w-full md:w-[80%]"
+              set:html={descHtml}
+            />
+            <div class="tags-section w-full md:w-[20%] md:flex-shrink-0">
+              <h3 class="text-[13px] font-semibold uppercase tracking-wide text-zinc-500">Tags</h3>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {detail.tags.map((tag) => (
+                  <span class="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-[12px] font-medium text-zinc-300">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+
+<style>
+  /* Push transition entry: new page slides in from the right edge (plan decision #7). */
+  @keyframes pushInRight {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+  }
+  .push-in { animation: pushInRight 320ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+
+  /* description-markdown prose (no typography plugin — styled manually) */
+  .description-markdown h3 { margin: 1.6em 0 0.4em; font-size: 17px; font-weight: 600; color: #fff; }
+  .description-markdown h3:first-child { margin-top: 0; }
+  .description-markdown p { margin: 0.5em 0; font-size: 14px; line-height: 1.65; color: #d4d4d8; }
+  .description-markdown ul { margin: 0.5em 0 0.5em 1.2em; list-style: disc; }
+  .description-markdown li { margin: 0.25em 0; font-size: 14px; line-height: 1.6; color: #d4d4d8; }
+  .description-markdown strong { color: #fff; font-weight: 600; }
+
+  .chat-scrollbar { scrollbar-width: thin; scrollbar-color: #2a2a2a #0a0a0a; }
+  .chat-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+  .chat-scrollbar::-webkit-scrollbar-track { background: #0a0a0a; }
+  .chat-scrollbar::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 9999px; }
+
+  .dot-grid {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='1' cy='1' r='1' fill='rgba(255,255,255,0.035)'/%3E%3C/svg%3E");
+    background-size: 16px 16px;
+    background-repeat: repeat;
+  }
+
+  /* Mobile: modal becomes bottom sheet (same as projects.astro) */
+  @media (max-width: 639px) {
+    #link-confirm-modal > div:last-child > div {
+      position: fixed !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      border-radius: 20px 20px 0 0 !important;
+      border-bottom: none !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .push-in { animation: none; }
+    #link-confirm-modal { transition: none; }
+  }
+</style>
+
+<!-- Link confirmation modal — dynamic buttons are external links (plan decision #1) -->
+<LinkConfirmationModal />

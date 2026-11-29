@@ -1,0 +1,13 @@
+{
+  "name": "Laundry Landing Page",
+  "oneLineDesc": "Conversion-focused landing page with tiered pricing & booking CTA",
+  "links": [
+    { "label": "Website", "url": "https://laundry.fadlank.web.id/" },
+    { "label": "GitHub", "url": "https://github.com/fadlank-noer" }
+  ],
+  "screenshots": [
+    "/assets/projects/laundry-preview.png"
+  ],
+  "descriptionMarkdown": "### Conversion-first landing page\nBuilt for LaundryPro as a conversion-focused landing page: animated hero, tiered pricing, and a booking CTA that moves visitors to schedule a pickup.\n\n### Tech\nSvelteKit, Tailwind CSS v4, and GSAP for animation. Static-first, fast LCP, fully mobile-responsive.",
+  "tags": ["Website", "SvelteKit", "Tailwind CSS", "GSAP"]
+}

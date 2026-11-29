@@ -1,0 +1,12 @@
+{
+  "name": "EXPlan Gaming",
+  "oneLineDesc": "Gaming community brand across social platforms",
+  "links": [
+    { "label": "YouTube", "url": "https://www.youtube.com/@explan-vibing" }
+  ],
+  "screenshots": [
+    "/assets/projects/explan-gaming-preview.png"
+  ],
+  "descriptionMarkdown": "### Gaming community brand\nContent strategy, community engagement, and creative direction across platforms.\n\n### Content\nGaming highlights, community events, and creator collabs.",
+  "tags": ["Social Media", "YouTube", "Content", "Branding"]
+}
