@@ -48,4 +48,22 @@ export const libraryItems: LibraryItem[] = [
     width: 562,
     height: 1280,
   },
+  {
+    id: 'img-certificate-dumbways-fullstack',
+    type: 'image',
+    label: 'Certificate: Dumbways Fullstack Developer Bootcamp',
+    src: '/assets/images/certificate-dumbways-fullstack.jpg',
+    source: 'images',
+    width: 1281,
+    height: 918,
+  },
+  {
+    id: 'img-certificate-imun-2021',
+    type: 'image',
+    label: 'Certificate: IMUN Online Conference 58.0',
+    src: '/assets/images/certificate-imun-2021.jpg',
+    source: 'images',
+    width: 2480,
+    height: 1748,
+  },
 ];

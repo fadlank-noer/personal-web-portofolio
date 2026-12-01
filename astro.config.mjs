@@ -1,9 +1,14 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { fileURLToPath } from 'node:url';
 
 // Plugins
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
+
+// Resolve the project root from this config file's own location, so the Vite
+// dev-server fs allow list stays valid even if the folder moves or is renamed.
+const projectRoot = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
   site: "https://fadlank.web.id",
@@ -11,10 +16,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
     server: {
       fs: {
-        allow: [
-          '/c/Users/User/Documents/Coding Projects/general-workspace/personal-web-portofolio',
-          '/c/Users/User/Documents/Coding Projects/personal-web-portofolio',
-        ],
+        allow: [projectRoot],
       },
     },
   },

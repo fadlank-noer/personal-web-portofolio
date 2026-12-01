@@ -1,6 +1,9 @@
 ---
 import type { CvBasics } from "../types";
-import photo from "../../../../public/assets/images/photo-in-studio.png";
+
+// Public assets must be referenced by root URL, not imported (importing from
+// public/ produces Vite-internal /@fs URLs that break under fs.allow checks).
+const photoUrl = "/assets/images/photo-in-studio.png";
 
 interface Props {
   basics: CvBasics;
@@ -8,12 +11,17 @@ interface Props {
 
 const { basics } = Astro.props;
 const profiles = basics.profiles ?? [];
+
+// wa.me only accepts digits. The stored phone may already carry the country
+// code ("+62 895-…"), use a local format ("0895-…"), or a bare number.
+const digits = (basics.phone ?? "").replace(/\D/g, "");
+const waNumber = digits.startsWith("62") ? digits : `62${digits.replace(/^0/, "")}`;
 ---
 
 <header class="cv-section mb-8 border-b border-black/[0.1] pb-6">
   <div class="flex items-start gap-5">
     <img
-      src={photo.src}
+      src={photoUrl}
       alt={basics.name}
       width="112"
       height="112"
@@ -30,7 +38,7 @@ const profiles = basics.profiles ?? [];
           <a href={`mailto:${basics.email}`} class="hover:underline">{basics.email}</a>
         )}
         {basics.phone && (
-          <a href={`https://wa.me/62${basics.phone.replace(/^0/, "")}`} target="_blank" rel="noopener noreferrer" class="hover:underline">{basics.phone}</a>
+          <a href={`https://wa.me/${waNumber}`} target="_blank" rel="noopener noreferrer" class="hover:underline">{basics.phone}</a>
         )}
         {basics.url && (
           <a href={basics.url} target="_blank" rel="noopener noreferrer" class="hover:underline">fadlank.web.id</a>

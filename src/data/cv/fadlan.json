@@ -20,17 +20,6 @@
   },
   "work": [
     {
-      "company": "SOCIOTRAX",
-      "position": "AI Augmented Software Developer (Full Stack Engineer)",
-      "startDate": "2026-05-01",
-      "summary": "Responsible for building and evolving digital products across the agency ecosystem by combining software engineering best practices with modern AI technologies. Lead the development of internal tools.",
-      "highlights": [
-        "Combine software engineering best practices with modern AI technologies to ship digital products.",
-        "Lead the development of internal tools used across the agency ecosystem.",
-        "Developed 4+ AI-powered apps under Loop Engineering to boost UMKM marketing: live streaming AI avatars that respond to audience comments in real-time, WhatsApp-based AI agents with autoreply and knowledge base capabilities, AI-powered brand presence testing across frontier models, and automated content pillar ideation pipelines."
-      ]
-    },
-    {
       "company": "Freelance",
       "position": "Freelance Software Engineer",
       "startDate": "2022-01-01",
@@ -39,6 +28,18 @@
         "Binary Tree Digital Business: built a genealogy and commission engine for a global network marketing company, classifying every node as Profit Branch or Power Branch and automatically cascading bonuses up the upline.",
         "Crypto Custodian: served as Lead Engineer for a licensed Indonesian crypto exchange custody platform, re-architecting the settlement hot-path as Go microservices to achieve 5,000+ RPS with p99 under 100ms.",
         "Managed Google Ads campaigns and built more than 10 company profiles for various clients."
+      ]
+    },
+    {
+      "company": "SOCIOTRAX",
+      "position": "AI Augmented Software Developer (Full Stack Engineer)",
+      "startDate": "2026-05-01",
+      "endDate": "2026-09-30",
+      "summary": "Responsible for building and evolving digital products across the agency ecosystem by combining software engineering best practices with modern AI technologies. Lead the development of internal tools.",
+      "highlights": [
+        "Combine software engineering best practices with modern AI technologies to ship digital products.",
+        "Lead the development of internal tools used across the agency ecosystem.",
+        "Developed 4+ AI-powered apps under Loop Engineering to boost UMKM marketing: live streaming AI avatars that respond to audience comments in real-time, WhatsApp-based AI agents with autoreply and knowledge base capabilities, AI-powered brand presence testing across frontier models, and automated content pillar ideation pipelines."
       ]
     },
     {
@@ -62,10 +63,14 @@
       "website": "https://dwidayatravel.co.id",
       "startDate": "2018-04-01",
       "endDate": "2021-11-30",
-      "summary": "Since 1967, PT Dwidaya Worldwide has been trusted as one of the biggest travel agencies in Indonesia, with annual achievements including Top Agent from major airlines (Singapore Airlines, Cathay Pacific, Qatar Airways, KLM, Garuda Indonesia, Eva Air, Lufthansa, and more).",
+      "summary": "Since 1967, PT Dwidaya Worldwide has been trusted as one of the biggest travel agencies in Indonesia, with annual achievements including Top Agent from major airlines (Singapore Airlines, Cathay Pacific, Qatar Airways, KLM, Garuda Indonesia, Eva Air, Lufthansa, and more). As Travel Consultant, acted as the branch's sales executive and customer trip planner: selling tour packages and tickets, planning end-to-end journeys (flights, hotels, land packages, travel documents), and resolving operational problems before and during travel.",
       "highlights": [
-        "Handled ticketing operations using Travelport Galileo, Amadeus, and Sabre GDS for high-volume travel bookings.",
-        "Planned and led customer trips including flights, hotels, land packages, and travel documents; resolved operational problems for internal and external stakeholders."
+        "Hit sales targets for four consecutive quarters (Q1-Q4), earning the yearly performance bonus.",
+        "Drove ~60% branch sales growth by selling luxury tour packages.",
+        "Planned corporate tours (MICE) and prepared tour quotations; successfully ran 2 large group tours end to end.",
+        "Handled group visa applications directly on-site at VFS for group tours.",
+        "Handled airport operations for clients, resolving on-site problems such as lost luggage and missed flights.",
+        "Handled ticketing operations using Travelport Galileo, Amadeus, and Sabre GDS for high-volume travel bookings."
       ]
     }
   ],
@@ -131,7 +136,15 @@
         "NestJS",
         "Laravel/Livewire",
         "PHP",
-        "Node.js/Express"
+        "Node.js/Express",
+        "Frappe Framework (ERPNext)"
+      ]
+    },
+    {
+      "name": "Architecture",
+      "keywords": [
+        "Microservices Architecture",
+        "Event-Driven Architecture"
       ]
     },
     {
@@ -140,6 +153,15 @@
         "MySQL",
         "PostgreSQL",
         "Redis"
+      ]
+    },
+    {
+      "name": "Data & Analytics",
+      "keywords": [
+        "BigQuery",
+        "Dataflow",
+        "Datastream",
+        "Metabase"
       ]
     },
     {
@@ -219,7 +241,14 @@
     {
       "name": "Dumbways Fullstack Developer Bootcamp",
       "date": "2022",
-      "url": ""
+      "url": "",
+      "image": "/assets/images/certificate-dumbways-fullstack.jpg"
+    },
+    {
+      "name": "IMUN Online Conference 58.0 (International Model United Nations)",
+      "date": "2021",
+      "url": "",
+      "image": "/assets/images/certificate-imun-2021.jpg"
     }
   ]
 }

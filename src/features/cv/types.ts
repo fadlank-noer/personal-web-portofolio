@@ -61,6 +61,13 @@ export interface CvMeta {
   draft?: boolean;
 }
 
+export interface CvCertification {
+  name: string;
+  date?: string;
+  url?: string;
+  image?: string;
+}
+
 export interface CvData {
   basics: CvBasics;
   work: CvWork[];
@@ -68,4 +75,5 @@ export interface CvData {
   skills: CvSkill[];
   projects?: CvProject[];
   meta?: CvMeta;
+  certifications?: CvCertification[];
 }

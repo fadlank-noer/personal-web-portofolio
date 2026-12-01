@@ -1,10 +1,5 @@
 ---
 import "@/styles/global.css";
-import faviconIco from '../../../../public/assets/favicon/favicon.ico';
-import favicon16 from '../../../../public/assets/favicon/favicon-16x16.png';
-import favicon32 from '../../../../public/assets/favicon/favicon-32x32.png';
-import appleTouchIcon from '../../../../public/assets/favicon/apple-touch-icon.png';
-import logoLightUrl from '../../../../public/assets/logo-v2-light.webp';
 
 import type { CvData } from "../types";
 
@@ -15,10 +10,17 @@ interface Props {
 
 const { cv, slug } = Astro.props;
 
+// Public assets are referenced by root URL, not imported (importing from
+// public/ yields /@fs URLs in dev and [object Object] in og:image strings).
+const faviconIco = "/assets/favicon/favicon.ico";
+const favicon16 = "/assets/favicon/favicon-16x16.png";
+const favicon32 = "/assets/favicon/favicon-32x32.png";
+const appleTouchIcon = "/assets/favicon/apple-touch-icon.png";
+
 const SITE_URL = "https://fadlank.web.id";
 const cvPath = slug && slug !== "fadlan" ? `/cv/${slug}` : "/cv";
 const canonical = `${SITE_URL}${cvPath}`;
-const ogImage = `${SITE_URL}${logoLightUrl}`;
+const ogImage = `${SITE_URL}/assets/logo-v2-light.webp`;
 
 // JSON-LD — ProfilePage -> about: Person (Google-documented pattern; Resume is non-standard).
 // Omits telephone per E2. Escapes '<' as \u003c to prevent </script> breakout (E3).
@@ -63,9 +65,9 @@ const jsonLdString = JSON.stringify(jsonLd).replaceAll("<", "\\u003c");
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href={faviconIco} />
-    <link rel="icon" type="image/png" sizes="16x16" href={favicon16.src} />
-    <link rel="icon" type="image/png" sizes="32x32" href={favicon32.src} />
-    <link rel="apple-touch-icon" href={appleTouchIcon.src} />
+    <link rel="icon" type="image/png" sizes="16x16" href={favicon16} />
+    <link rel="icon" type="image/png" sizes="32x32" href={favicon32} />
+    <link rel="apple-touch-icon" href={appleTouchIcon} />
 
     <link rel="canonical" href={canonical} />
 

@@ -1,0 +1,53 @@
+---
+import type { CvCertification } from "../types";
+
+interface Props {
+  certifications?: CvCertification[];
+}
+
+const { certifications = [] } = Astro.props;
+
+// Cert dates are usually plain years ("2022"); format only full ISO dates.
+function formatDate(iso: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+  const d = new Date(iso + "T00:00:00");
+  if (isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+}
+---
+
+{certifications.length > 0 && (
+  <section class="cv-section mb-8">
+    <h2 class="mb-3 border-b border-black pb-1.5 text-[13px] font-[700] uppercase tracking-[0.08em] text-black">
+      Certifications
+    </h2>
+    <div class="space-y-3">
+      {certifications.map((cert) => (
+        <div class="flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <h3 class="text-[14px] font-[700] text-black">
+              {cert.url ? (
+                <a href={cert.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                  {cert.name}
+                </a>
+              ) : (
+                cert.name
+              )}
+            </h3>
+            {cert.date && <p class="text-[13px] text-zinc-500">{formatDate(cert.date)}</p>}
+          </div>
+          {cert.image && (
+            <a href={cert.image} target="_blank" rel="noopener noreferrer" class="flex-shrink-0">
+              <img
+                src={cert.image}
+                alt={`Certificate: ${cert.name}`}
+                loading="lazy"
+                class="h-16 w-auto rounded-sm border border-black/[0.1] object-cover"
+              />
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+)}

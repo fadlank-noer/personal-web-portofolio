@@ -4,6 +4,7 @@ import CvHeader from "./CvHeader.astro";
 import CvWork from "./CvWork.astro";
 import CvEducation from "./CvEducation.astro";
 import CvSkills from "./CvSkills.astro";
+import CvCertifications from "./CvCertifications.astro";
 import CvProjects from "./CvProjects.astro";
 
 interface Props {
@@ -17,4 +18,5 @@ const { cv } = Astro.props;
 <CvWork work={cv.work} />
 <CvEducation education={cv.education} />
 <CvSkills skills={cv.skills} />
+<CvCertifications certifications={cv.certifications} />
 <CvProjects projects={cv.projects} />
