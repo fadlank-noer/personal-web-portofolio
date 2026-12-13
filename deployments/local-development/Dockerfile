@@ -3,8 +3,8 @@ FROM node:22-alpine AS builder
 
 WORKDIR /app
 
-# .env is excluded by .dockerignore, so the Substack prebuild config comes in
-# as build args (defaults match the repo .env; override with --build-arg).
+# .env is excluded by .dockerignore, so the Substack config comes in as build
+# args (optional: src/lib/substack.ts has the same defaults; override with --build-arg).
 ARG SUBSTACK_PUBLICATION_URL=https://fadlansthought.substack.com/
 ARG SUBSTACK_LIMIT=10
 ENV SUBSTACK_PUBLICATION_URL=${SUBSTACK_PUBLICATION_URL} \

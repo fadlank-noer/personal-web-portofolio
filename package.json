@@ -1,10 +1,9 @@
 {
   "name": "personal-web-portofolio",
   "type": "module",
-  "version": "2.1.0",
+  "version": "2.3.0",
   "scripts": {
-    "dev": "npm run prebuild && astro dev",
-    "prebuild": "node scripts/prebuild.mjs",
+    "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",

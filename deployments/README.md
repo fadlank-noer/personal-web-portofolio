@@ -81,7 +81,7 @@ podman compose -f deployments/local-development/docker-compose.yml up --build -d
 podman compose -f deployments/local-development/docker-compose.yml down
 ```
 
-(The `Dockerfile.multi` build args carry the Substack prebuild config, since
+(The `Dockerfile.multi` build args carry the Substack config, since
 `.dockerignore` excludes `.env`.)
 
 Background: netavark (podman's network backend) applies an nftables ruleset
