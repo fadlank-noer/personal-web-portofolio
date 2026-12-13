@@ -28,5 +28,11 @@
     "title": "@mochicimmi",
     "oneLineDesc": "Aesthetic lifestyle & study content for young creatives",
     "appIcon": "/assets/projects/icons/mochicimmi.svg"
+  },
+  {
+    "id": "astro-substack",
+    "title": "Astro Substack",
+    "oneLineDesc": "Bring your Substack writing into your own website",
+    "appIcon": "/assets/projects/icons/astro-substack.webp"
   }
 ]

@@ -22,6 +22,8 @@ export interface ProjectDetail {
   oneLineDesc: string;
   /** Dynamic buttons — grow sideways as links are added. */
   links: ProjectLink[];
+  /** Desc carousel media — images or videos, multiple allowed
+   *  (constraints: .brain-node/rules/data-constraints.md). */
   screenshots: string[];
   /** Markdown string rendered with `marked` at build time. */
   descriptionMarkdown: string;

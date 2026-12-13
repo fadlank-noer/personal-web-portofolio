@@ -67,14 +67,27 @@ const descHtml = marked.parse(detail.descriptionMarkdown) as string;
 
           <!-- Screenshots — horizontal scroll (constraints: .brain-node/rules/data-constraints.md) -->
           <div class="screenshot-div horizontal-scroll mt-6 flex gap-4 overflow-x-auto pb-2 chat-scrollbar snap-x">
-            {detail.screenshots.map((src) => (
-              <img
-                src={src}
-                alt={`${detail.name} screenshot`}
-                class="h-[240px] w-auto flex-shrink-0 snap-start rounded-[14px] border border-white/[0.08] object-cover shadow-[0_8px_32px_-8px_rgba(0,0,0,0.8)] md:h-[380px]"
-                loading="lazy"
-              />
-            ))}
+            {detail.screenshots.map((src) => {
+              const isVideo = /\.(mp4|webm|mov)$/i.test(src);
+              return isVideo ? (
+                <video
+                  src={src}
+                  class="h-[240px] w-auto flex-shrink-0 snap-start rounded-[14px] border border-white/[0.08] shadow-[0_8px_32px_-8px_rgba(0,0,0,0.8)] md:h-[380px]"
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label={`${detail.name} video`}
+                />
+              ) : (
+                <img
+                  src={src}
+                  alt={`${detail.name} screenshot`}
+                  class="h-[240px] w-auto flex-shrink-0 snap-start rounded-[14px] border border-white/[0.08] object-cover shadow-[0_8px_32px_-8px_rgba(0,0,0,0.8)] md:h-[380px]"
+                  loading="lazy"
+                />
+              );
+            })}
           </div>
 
           <!-- Description (dominant ~80%, left) + tags (right column, user correction 2026-11-29) -->

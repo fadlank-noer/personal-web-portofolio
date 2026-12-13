@@ -1,0 +1,13 @@
+{
+  "name": "Astro Substack",
+  "oneLineDesc": "Bring your Substack writing into your own website",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/fadlank-noer/astro-substack" },
+    { "label": "npm", "url": "https://www.npmjs.com/package/astro-substack" }
+  ],
+  "screenshots": [
+    "/assets/projects/screenshots/astro-substack/1.webp"
+  ],
+  "descriptionMarkdown": "### Your words, your website\nYour Substack stories can live on your own website too — beautifully and automatically. Publish once on Substack, and your posts show up on your site, images and all, with no copy-pasting or reformatting.\n\n### Let both of them grow\nYour newsletter and your website shouldn't compete for attention — they should feed each other. Keep your best writing in front of both audiences: readers who find you on your site can subscribe to your Substack, and your Substack readers can discover everything else you've built.\n\n### Simple to set up, flexible to keep\nChoose how your posts arrive: live as people read, saved in advance when your site publishes, or carried in through Substack's own feed. Start with the path that fits you today — switching later is painless.",
+  "tags": ["Open Source", "Substack", "Astro", "Writing"]
+}
